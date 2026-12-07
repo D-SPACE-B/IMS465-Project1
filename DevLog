@@ -14,3 +14,14 @@ But enough about the stuff I cut, let's talk about the stuff I added. Like I sai
 armored, when the enemy gets broken, and for what weapon both the player and the enemy are wielding. I also cleaned up the HP indicator to make it more obvious as to what it is. Lastly, I fixed up the UI so that I changes 
 size with the screen size. Oh, and I actualy added the UI Manager I was supposed to last time. Other than the stuff that's mentioned, nothing has changed. For the next sprint, I want to clean up the project a little more 
 then add in some sprites for the player pill and enemy pill.
+
+Final Sprint DevLog / Post Mortem
+Last update I guess. For this update I added everything I wanted to add. The characters (pills) finally have sprites, I cleaned up the UI some more, added a background and revised my break mechanic to work the way it does
+in the real game. I even added in game buttons to change the player/enemy weapons and to make the enemy armored or not. Something I don't believe I even mentioned wanted to do. And all of it was.... suprisingly easy. Don't
+get me wrong, it still took a while, but I barely got stuck anywhere and only had to ask for help about very small things. Honestly I'm kinda proud of myself. I know it's not the most polished a game has ever been, but for
+one person in a semester with a bunch of other stuff to do, I think I did pretty okay. Especially, since I am still relatively new to Unity, and I never looked up any videos to help. I did run into a small issue where my 
+sprite (specifically just the player sprite) would disappear behind the background when I tried to build an executable, but I quickly solved that problem after being confused for like 10 minutes. Honestly, the most 
+difficult part of the project for me was the beginning. Back when I didn't have anything. I remember struggling to even visualize how to make this work, coding wise I mean. I'm not particularly bad at coding in other 
+languages but for this I remember being so stumped on how I'd create my mechanic. And now look at me, adding things in I didn't even plan for at first. The biggest pivot I made was on the simple animation I wanted to add. 
+I figure, for this project that would be a little too much. If I were to continue working on this, I would learn to create them and then add them to my project. But for this semester, I am done. With me adding and getting 
+rid of different ideas for this project, I feel like the project has stayed the same size from my beginning vision. Just with different things taking the place of what I originally thought up.
