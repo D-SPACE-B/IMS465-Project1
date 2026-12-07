@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class EnemyUnit : MonoBehaviour, IInteractable
 {
@@ -11,9 +12,12 @@ public class EnemyUnit : MonoBehaviour, IInteractable
 
     public bool PlayerAttackOver = false;
 
+    private Weapon CurrentWeapon;
+
     public PlayerUnit Player;
     public UIManager UI;
     [SerializeField] public bool armored = false;
+    private bool brokenAttacked = false;
     [SerializeField] private TextMeshProUGUI EnemyTextComponent;
 
     public int Damage = 0;
@@ -42,6 +46,10 @@ public class EnemyUnit : MonoBehaviour, IInteractable
         EnemyTextComponent.SetText("HP: " + CurrentEHealth + "/" + EnemyMaxHealth);
         HealthChange();
 
+        if (CurrentEHealth <= 0)
+        {
+            SceneManager.LoadScene("GameOverScene");
+        }
         
         
     }
@@ -68,7 +76,9 @@ public class EnemyUnit : MonoBehaviour, IInteractable
     {
         if (!armored)
         {
-        if (weaponType == Weapon.Axe)
+            if (!broken)
+            {
+            if (weaponType == Weapon.Axe)
         {
             if (activeWeapon == Weapon.Lance) 
             {
@@ -93,6 +103,8 @@ public class EnemyUnit : MonoBehaviour, IInteractable
             }
         }
                 return false;
+            }
+        
         }
 
         return false;
@@ -122,12 +134,65 @@ public class EnemyUnit : MonoBehaviour, IInteractable
 
     private void AttackPlayer()
     {
-        if (PlayerAttackOver)
+        if (PlayerAttackOver && !broken)
         {
             Debug.Log("Player Attacked");
             Player.CurrentPHealth -= Damage;
             PlayerAttackOver = false;
 
+        }
+        else
+        {
+            Debug.Log("Oh no, I'm broken");
+            PlayerAttackOver = false;
+            brokenAttacked = true;
+            broken = false;
+        }
+    }
+
+    public void ChangeWeaponSword()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Sword)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Sword;
+    }
+    public void ChangeWeaponLance()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Lance)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Lance;
+    }
+    public void ChangeWeaponAxe()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Axe)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Axe;
+    }
+
+    public void isEnemyArmored()
+    {
+        if (armored)
+        {
+            armored = false;
+        }
+        else
+        {
+            armored = true;
         }
     }
     

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public enum Weapon 
 {
@@ -16,6 +17,8 @@ public class PlayerUnit : MonoBehaviour
     private int PlayerMaxHealth = 30;
     public int CurrentPHealth = 0;
     public Weapon activeWeapon;
+
+    private Weapon CurrentWeapon;
     private IInteractable currentInteractable;
     [SerializeField] private TextMeshProUGUI PlayerTextComponent;
 
@@ -47,6 +50,11 @@ public class PlayerUnit : MonoBehaviour
         {
             Damage = 7;
         }
+
+        if (CurrentPHealth <= 0)
+        {
+            SceneManager.LoadScene("GameOverScene");
+        }
     }
 
     public void Attack(InputAction.CallbackContext context) 
@@ -57,6 +65,40 @@ public class PlayerUnit : MonoBehaviour
             Debug.Log("Attacked");
             currentInteractable.Interact(activeWeapon);
         }
+    }
+
+    public void ChangeWeaponSword()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Sword)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Sword;
+    }
+    public void ChangeWeaponLance()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Lance)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Lance;
+    }
+    public void ChangeWeaponAxe()
+    {
+        CurrentWeapon = activeWeapon;
+
+        if (CurrentWeapon == Weapon.Axe)
+        {
+            return;
+        }
+
+        activeWeapon = Weapon.Axe;
     }
 
     void OnTriggerEnter2D(Collider2D other)

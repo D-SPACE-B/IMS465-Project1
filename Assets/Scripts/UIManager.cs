@@ -17,6 +17,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject EL;
     [SerializeField] private GameObject EA;
 
+    private Weapon currentPWeapon;
+    private Weapon currentEWeapon;
+
     // private float fadeDuration = 2f;
 
     public PlayerUnit PUnit;
@@ -32,7 +35,35 @@ public class UIManager : MonoBehaviour
 
         HideBreakText();
         HideWeapons();
+        currentPWeapon = PUnit.activeWeapon;
+        currentEWeapon = EUnit.activeWeapon;
+        
+    }
+
+     void Update()
+    {
         ShowActiveWeapon();
+
+        if (currentPWeapon != PUnit.activeWeapon)
+        {
+            HideWeapons();
+            currentPWeapon = PUnit.activeWeapon;
+        }
+
+        if (currentEWeapon != EUnit.activeWeapon)
+        {
+            HideWeapons();
+            currentEWeapon = EUnit.activeWeapon;
+        }
+
+        if (EUnit.armored)
+        {
+            ArmorSprite.SetActive(true);
+        }
+        else
+        {
+            ArmorSprite.SetActive(false);
+        }
     }
 
     public void ShowBreakText()
